@@ -4,6 +4,8 @@ Unofficial Chrome extension for LinkedIn’s connections page. **Not affiliated 
 
 A Manifest V3 extension that helps you **search, select, and batch-remove connections** on LinkedIn’s official Connections page — with pause/stop controls, optional auto-confirm, and a draggable panel that stays out of the way.
 
+![Mass Connection Remover control panel](docs/panel-screenshot.png)
+
 > **Use responsibly.** Automating actions on LinkedIn may violate LinkedIn’s terms of service and can risk rate limits or account restrictions. This tool is provided as-is for personal use. You are responsible for how you use it.
 
 ## Features
@@ -65,6 +67,7 @@ manifest.json       Chrome MV3 manifest
 background/         Service worker
 content/            Content script + styles
 icons/              Extension icons
+docs/               Screenshots and docs assets
 tests/              E2E mocks + Jest suite
 PRIVACY.md          Privacy policy
 LICENSE             MIT
