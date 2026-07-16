@@ -1,0 +1,20 @@
+{
+  "name": "linkedin-mass-remover",
+  "version": "1.0.1",
+  "description": "Chrome extension to search, select, and batch-remove LinkedIn connections",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "chrome-extension",
+    "linkedin",
+    "manifest-v3"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

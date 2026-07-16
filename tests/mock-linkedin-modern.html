@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mock LinkedIn Connections — Modern SDUI</title>
+  <style>
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div data-component-type="LazyColumn" componentkey="ConnectionsPage_ConnectionsList" id="modern-connections-list">
+    <div data-display-contents="true" id="modern-card-1">
+      <a data-view-name="connections-profile" href="/in/alice-smith/">Alice Smith</a>
+      <p>Software Engineer at Google</p>
+      <p>Connected on July 3, 2026</p>
+      <button aria-label="More actions for Alice Smith">...</button>
+    </div>
+    <div data-display-contents="true" id="modern-card-2">
+      <a data-view-name="connections-profile" href="/in/bob-jones/">Bob Jones</a>
+      <p>Technical Recruiter at Meta</p>
+      <p>Connected on June 1, 2026</p>
+      <button aria-label="More actions for Bob Jones">...</button>
+    </div>
+    <div data-display-contents="true" id="modern-card-3">
+      <a data-view-name="connections-profile" href="/in/charlie-brown/">Charlie Brown</a>
+      <p>Product Manager at Apple</p>
+      <p>Connected on May 15, 2026</p>
+      <button aria-label="More actions for Charlie Brown">...</button>
+    </div>
+  </div>
+
+  <script>
+    document.body.addEventListener('click', function (e) {
+      const overflowBtn = e.target.closest('button[aria-label^="More actions for "]');
+      if (overflowBtn) {
+        const card = overflowBtn.closest('[data-display-contents="true"]');
+        document.querySelectorAll('[role="menuitem"]').forEach(el => el.remove());
+        const item = document.createElement('div');
+        item.setAttribute('role', 'menuitem');
+        item.textContent = 'Remove connection';
+        item.dataset.targetCardId = card ? card.id : '';
+        document.body.appendChild(item);
+        return;
+      }
+
+      const menuItem = e.target.closest('[role="menuitem"]');
+      if (menuItem && menuItem.textContent.includes('Remove connection')) {
+        document.querySelectorAll('[data-view-name="connections-remove-dialog"]').forEach(el => el.remove());
+        const card = document.getElementById(menuItem.dataset.targetCardId);
+        const dialog = document.createElement('div');
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('data-view-name', 'connections-remove-dialog');
+        const confirmBtn = document.createElement('button');
+        confirmBtn.setAttribute('data-view-name', 'connections-remove');
+        confirmBtn.textContent = 'Remove connection';
+        if (card) confirmBtn.dataset.targetCardId = card.id;
+        dialog.appendChild(confirmBtn);
+        document.body.appendChild(dialog);
+        menuItem.remove();
+        return;
+      }
+
+      const confirmBtn = e.target.closest('button[data-view-name="connections-remove"]');
+      if (confirmBtn) {
+        const card = document.getElementById(confirmBtn.dataset.targetCardId);
+        if (card) card.remove();
+        confirmBtn.closest('[data-view-name="connections-remove-dialog"]').remove();
+      }
+    });
+  </script>
+</body>
+</html>

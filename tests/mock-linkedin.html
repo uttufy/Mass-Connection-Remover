@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mock LinkedIn Connections Page</title>
+  <style>
+    .hidden {
+      display: none !important;
+    }
+    .mn-connection-card {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .artdeco-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border: 2px solid black;
+      padding: 20px;
+      z-index: 10000;
+    }
+  </style>
+</head>
+<body>
+  <div id="connections-container">
+    <div class="mn-connection-card" id="card-1">
+      <div class="mn-connection-card__name">Alice Smith</div>
+      <div class="mn-connection-card__occupation">Software Engineer at Google</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-2">
+      <div class="mn-connection-card__name">Bob Jones</div>
+      <div class="mn-connection-card__occupation">Technical Recruiter at Meta</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-3">
+      <div class="mn-connection-card__name">Charlie Brown</div>
+      <div class="mn-connection-card__occupation">Product Manager at Apple</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-4">
+      <div class="mn-connection-card__name">Diana Prince</div>
+      <div class="mn-connection-card__occupation">Senior Software Engineer at Amazon</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-5">
+      <div class="mn-connection-card__name">Evan Wright</div>
+      <div class="mn-connection-card__occupation">HR Manager at Netflix</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-6">
+      <div class="mn-connection-card__name">Fiona Gallagher</div>
+      <div class="mn-connection-card__occupation">Recruiter at Microsoft</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-7">
+      <div class="mn-connection-card__name">George Costanza</div>
+      <div class="mn-connection-card__occupation">Real Estate Coordinator</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-8">
+      <div class="mn-connection-card__name">Hannah Abbott</div>
+      <div class="mn-connection-card__occupation">QA Engineer</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-9">
+      <div class="mn-connection-card__name">Ian Malcolm</div>
+      <div class="mn-connection-card__occupation">Chaos Theorist & Software Developer</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-10">
+      <div class="mn-connection-card__name">Julia Roberts</div>
+      <div class="mn-connection-card__occupation">Actor & Recruiter Specialist</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-11">
+      <div class="mn-connection-card__name">Kevin Mitnick</div>
+      <div class="mn-connection-card__occupation">Cybersecurity Engineer</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-12">
+      <div class="mn-connection-card__name">Laura Croft</div>
+      <div class="mn-connection-card__occupation">Archaeologist & Manager</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-13">
+      <div class="mn-connection-card__name">Michael Scott</div>
+      <div class="mn-connection-card__occupation">Regional Manager</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-14">
+      <div class="mn-connection-card__name">Natalie Portman</div>
+      <div class="mn-connection-card__occupation">Software Engineer</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-15">
+      <div class="mn-connection-card__name">Oscar Martinez</div>
+      <div class="mn-connection-card__occupation">Accountant & Analyst</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-16">
+      <div class="mn-connection-card__name">Penelope Cruz</div>
+      <div class="mn-connection-card__occupation">Talent Acquisition</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-17">
+      <div class="mn-connection-card__name">Quincy Jones</div>
+      <div class="mn-connection-card__occupation">Music Producer & Recruiter</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-18">
+      <div class="mn-connection-card__name">Rachel Green</div>
+      <div class="mn-connection-card__occupation">Fashion Buyer</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-19">
+      <div class="mn-connection-card__name">Steve Rogers</div>
+      <div class="mn-connection-card__occupation">Captain & Recruiter Specialist</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+    <div class="mn-connection-card" id="card-20">
+      <div class="mn-connection-card__name">Tony Stark</div>
+      <div class="mn-connection-card__occupation">Chief Software Engineer & Billionaire</div>
+      <button class="mn-connection-card__action-btn">...</button>
+    </div>
+  </div>
+
+  <script>
+    // Embedded script to handle mock interactive behavior
+    document.body.addEventListener('click', function(e) {
+      // 1. Click on 3-dots button
+      const actionBtn = e.target.closest('.mn-connection-card__action-btn');
+      if (actionBtn) {
+        const card = actionBtn.closest('.mn-connection-card');
+        if (card) {
+          // Remove existing dropdowns first to keep DOM clean
+          document.querySelectorAll('.mn-connection-card__dropdown-option').forEach(el => el.remove());
+          // Create dropdown option
+          const dropdown = document.createElement('button');
+          dropdown.className = 'mn-connection-card__dropdown-option';
+          dropdown.textContent = 'Remove connection';
+          dropdown.dataset.targetCardId = card.id;
+          card.appendChild(dropdown);
+        }
+        return;
+      }
+
+      // 2. Click on "Remove connection" dropdown option
+      const dropdownOpt = e.target.closest('.mn-connection-card__dropdown-option');
+      if (dropdownOpt) {
+        const cardId = dropdownOpt.dataset.targetCardId;
+        const card = document.getElementById(cardId) || dropdownOpt.closest('.mn-connection-card');
+        
+        // Remove existing modals
+        document.querySelectorAll('.artdeco-modal').forEach(el => el.remove());
+
+        // Create modal
+        const modal = document.createElement('div');
+        modal.className = 'artdeco-modal';
+        
+        const confirmBtn = document.createElement('button');
+        confirmBtn.className = 'artdeco-modal__confirm-btn';
+        confirmBtn.textContent = 'Remove';
+        if (card) {
+          confirmBtn.dataset.targetCardId = card.id;
+        }
+        modal.appendChild(confirmBtn);
+        
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = 'artdeco-modal__cancel-btn';
+        cancelBtn.textContent = 'Cancel';
+        modal.appendChild(cancelBtn);
+        
+        document.body.appendChild(modal);
+        dropdownOpt.remove();
+        return;
+      }
+
+      // 3. Click on "Remove" confirm button
+      const confirmBtn = e.target.closest('.artdeco-modal__confirm-btn');
+      if (confirmBtn) {
+        const cardId = confirmBtn.dataset.targetCardId;
+        const card = document.getElementById(cardId);
+        if (card) {
+          card.remove();
+        }
+        confirmBtn.closest('.artdeco-modal').remove();
+        return;
+      }
+
+      // 4. Click on "Cancel" button in modal
+      const cancelBtn = e.target.closest('.artdeco-modal__cancel-btn');
+      if (cancelBtn) {
+        cancelBtn.closest('.artdeco-modal').remove();
+        return;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Build / packaging
+dist/
+build/
+*.zip
+*.crx
+*.pem
+
+# Agent / local scratch
+.agents/
+.cursor/
+*.original.md
+progress.md
+debug-*.js
