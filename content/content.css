@@ -1,4 +1,4 @@
-/* LinkedIn Mass Connection Remover — Mindful-inspired dark panel */
+/* Mass Connection Remover — Mindful-inspired dark panel */
 
 :root {
   --ln-bg: #0E1014;
@@ -216,11 +216,14 @@
 
 .ln-mass-remove-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ln-text);
   letter-spacing: -0.02em;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ln-mass-remove-counter {

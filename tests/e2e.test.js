@@ -9,7 +9,7 @@ const htmlContent = fs.readFileSync(path.join(__dirname, 'mock-linkedin.html'), 
 const mockScriptMatch = htmlContent.match(/<script>([\s\S]*?)<\/script>/);
 const mockInteractionScript = mockScriptMatch ? mockScriptMatch[1] : '';
 
-describe('LinkedIn Mass Connection Remover E2E Tests', () => {
+describe('Mass Connection Remover E2E Tests', () => {
   beforeEach(() => {
     // Reset modules and timers
     jest.resetModules();

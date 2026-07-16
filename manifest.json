@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "LinkedIn Mass Connection Remover",
-  "version": "1.0.1",
-  "description": "Select and batch-remove multiple LinkedIn connections directly from your connections page.",
+  "name": "Mass Connection Remover",
+  "version": "1.0.2",
+  "description": "Unofficial tool to search, select, and batch-remove connections on LinkedIn’s connections page. Not affiliated with LinkedIn.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -14,7 +14,7 @@
       "32": "icons/icon-32.png",
       "48": "icons/icon-48.png"
     },
-    "default_title": "LinkedIn Mass Connection Remover"
+    "default_title": "Mass Connection Remover"
   },
   "permissions": [
     "storage"

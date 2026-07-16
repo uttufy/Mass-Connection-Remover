@@ -1,18 +1,20 @@
-# LinkedIn Mass Connection Remover
+# Mass Connection Remover
 
-A Manifest V3 Chrome extension that helps you **search, select, and batch-remove LinkedIn connections** from the official Connections page — with pause/stop controls, optional auto-confirm, and a draggable panel that stays out of the way.
+Unofficial Chrome extension for LinkedIn’s connections page. **Not affiliated with LinkedIn.**
 
-> **Use responsibly.** Automating LinkedIn actions may violate LinkedIn’s terms of service and can risk rate limits or account restrictions. This tool is provided as-is for personal use. You are responsible for how you use it.
+A Manifest V3 extension that helps you **search, select, and batch-remove connections** on LinkedIn’s official Connections page — with pause/stop controls, optional auto-confirm, and a draggable panel that stays out of the way.
+
+> **Use responsibly.** Automating actions on LinkedIn may violate LinkedIn’s terms of service and can risk rate limits or account restrictions. This tool is provided as-is for personal use. You are responsible for how you use it.
 
 ## Features
 
 - Checkboxes on each connection row (modern LinkedIn UI + legacy fallback)
-- Floating **Mass Remover** panel (only on the Connections page)
+- Floating **Mass Connection Remover** panel (only on the Connections page)
 - Search by name or occupation
 - Select All / Deselect All
 - Batch remove with randomized delays between actions
 - Per-row quick remove (trash) button
-- Optional **auto-confirm** for LinkedIn’s remove popup
+- Optional **auto-confirm** for the remove confirmation popup
 - Pause / Resume and **Stop**
 - Drag, collapse, and remember panel position
 - No analytics, no remote servers — see [PRIVACY.md](PRIVACY.md)
@@ -27,7 +29,7 @@ A Manifest V3 Chrome extension that helps you **search, select, and batch-remove
 
    `https://www.linkedin.com/mynetwork/invite-connect/connections/`
 
-You should see checkboxes on connection rows and the Mass Remover panel.
+You should see checkboxes on connection rows and the Mass Connection Remover panel.
 
 ### After updating
 
@@ -83,7 +85,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Disclaimer
 
-This project is not affiliated with, endorsed by, or sponsored by LinkedIn or Microsoft. LinkedIn is a trademark of LinkedIn Corporation. Use at your own risk.
+**Mass Connection Remover** is an unofficial Chrome extension for LinkedIn’s connections page. It is **not affiliated with, endorsed by, or sponsored by LinkedIn or Microsoft.** LinkedIn is a trademark of LinkedIn Corporation. Use at your own risk.
 
 ## License
 

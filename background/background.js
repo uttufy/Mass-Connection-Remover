@@ -1,4 +1,4 @@
-// Background service worker for LinkedIn Mass Connection Remover.
+// Background service worker for Mass Connection Remover.
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('LinkedIn Mass Connection Remover installed.');
+  console.log('Mass Connection Remover installed.');
 });

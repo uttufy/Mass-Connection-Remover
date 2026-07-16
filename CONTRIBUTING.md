@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve LinkedIn Mass Connection Remover.
+Thanks for helping improve Mass Connection Remover.
 
 ## Development setup
 

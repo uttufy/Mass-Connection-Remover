@@ -1,7 +1,7 @@
 {
-  "name": "linkedin-mass-remover",
-  "version": "1.0.1",
-  "description": "Chrome extension to search, select, and batch-remove LinkedIn connections",
+  "name": "mass-connection-remover",
+  "version": "1.0.2",
+  "description": "Unofficial Chrome extension for LinkedIn’s connections page. Not affiliated with LinkedIn.",
   "private": true,
   "scripts": {
     "test": "jest",

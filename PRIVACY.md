@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**LinkedIn Mass Connection Remover** is a local Chrome extension. It is designed to run entirely in your browser.
+**Mass Connection Remover** is an unofficial local Chrome extension for LinkedIn’s connections page. It is not affiliated with LinkedIn. It is designed to run entirely in your browser.
 
 ## What the extension does
 

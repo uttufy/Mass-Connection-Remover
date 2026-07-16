@@ -1,7 +1,7 @@
 // Content script injected into LinkedIn Connections page.
 // Implements DOM injection, selection checkboxes, and batch removal orchestrator.
 (function () {
-  console.log('LinkedIn Mass Connection Remover content script injected.');
+  console.log('Mass Connection Remover content script injected.');
 
   const SELECTORS = {
     CHECKBOX_CLASS: 'ln-mass-remove-checkbox',
@@ -787,7 +787,7 @@
       <div class="ln-mass-remove-header">
         <div class="ln-mass-remove-brand">
           ${logoHtml}
-          <h3 class="ln-mass-remove-title">Mass Remover</h3>
+          <h3 class="ln-mass-remove-title">Mass Connection Remover</h3>
         </div>
         <div class="ln-mass-remove-header-actions">
           <span class="ln-mass-remove-counter">Selected: 0</span>
