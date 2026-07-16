@@ -1,6 +1,6 @@
 {
   "name": "mass-connection-remover",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Unofficial Chrome extension for LinkedIn’s connections page. Not affiliated with LinkedIn.",
   "private": true,
   "scripts": {

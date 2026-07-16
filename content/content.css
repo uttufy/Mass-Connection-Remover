@@ -1,5 +1,13 @@
 /* Mass Connection Remover — Mindful-inspired dark panel */
 
+/* LinkedIn "Connection removed" toasts (marked by content script) */
+.ln-mass-remove-hide-toast {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 :root {
   --ln-bg: #0E1014;
   --ln-surface: #1B1E24;

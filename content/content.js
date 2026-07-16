@@ -47,6 +47,7 @@
   let isUiActive = false;
   let lastSeenPathname = '';
   let routeWatchInstalled = false;
+  let toastObserver = null;
 
   const QUICK_BTN_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6l1 2h5v2H3V5h5l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM7 9h2v9H7V9z" fill="currentColor"/><path d="M6 21h12v-2H6v2z" fill="currentColor"/></svg>';
 
@@ -1069,6 +1070,95 @@
     });
   }
 
+  function isConnectionRemovedToast(el) {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+    if (el.closest('#' + SELECTORS.PANEL_ID)) return false;
+    const text = normalizeText(el.textContent);
+    return text.includes('connection removed');
+  }
+
+  function findToastRoot(el) {
+    if (!el) return null;
+    return el.closest(
+      '.artdeco-toast-item, .artdeco-toast, [data-test-artdeco-toast-item-type], ' +
+      '[role="alert"], [role="status"], .msg-s-message-list-content, .artdeco-toasts'
+    ) || el;
+  }
+
+  function dismissConnectionRemovedToasts() {
+    if (!isUiActive || !isConnectionsPage()) return;
+
+    const selectors = [
+      '.artdeco-toast-item',
+      '.artdeco-toast',
+      '[data-test-artdeco-toast-item-type]',
+      '[role="alert"]',
+      '[role="status"]'
+    ];
+
+    const seen = new Set();
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (!isConnectionRemovedToast(el)) return;
+        const root = findToastRoot(el);
+        if (!root || seen.has(root)) return;
+        seen.add(root);
+
+        hideAndDismissToast(root);
+      });
+    });
+
+    // Fallback: walk likely toast containers for the exact copy.
+    document.querySelectorAll('p, span, div, h2, h3').forEach(el => {
+      if (normalizeText(el.textContent) !== 'connection removed.') return;
+      if (el.children && el.children.length > 2) return;
+      const root = findToastRoot(el) || el.parentElement;
+      if (!root || root.closest('#' + SELECTORS.PANEL_ID)) return;
+      hideAndDismissToast(root);
+    });
+  }
+
+  function hideAndDismissToast(root) {
+    if (!root) return;
+    root.classList.add('ln-mass-remove-hide-toast');
+
+    let dismissBtn = root.querySelector('button.artdeco-toast-item__dismiss');
+    if (!dismissBtn) {
+      for (const btn of root.querySelectorAll('button')) {
+        const aria = normalizeText(btn.getAttribute('aria-label'));
+        if (aria.includes('dismiss') || aria.includes('close')) {
+          dismissBtn = btn;
+          break;
+        }
+      }
+    }
+    if (dismissBtn) {
+      try { dismissBtn.click(); } catch (e) { /* ignore */ }
+    }
+    try { root.remove(); } catch (e) { /* ignore */ }
+  }
+
+  function setupToastDismisser() {
+    if (toastObserver) {
+      toastObserver.disconnect();
+      toastObserver = null;
+    }
+
+    dismissConnectionRemovedToasts();
+
+    toastObserver = new MutationObserver(() => {
+      dismissConnectionRemovedToasts();
+    });
+    toastObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function teardownToastDismisser() {
+    if (toastObserver) {
+      toastObserver.disconnect();
+      toastObserver = null;
+    }
+  }
+
   function deactivateExtension() {
     if (typeof stopBatchRemoval === 'function' && state.isProcessing) {
       try { stopBatchRemoval(); } catch (e) { /* ignore */ }
@@ -1076,6 +1166,7 @@
 
     clearPendingTimeout();
     disconnectConfirmObserver();
+    teardownToastDismisser();
 
     if (window.lnMassRemoveObserver) {
       window.lnMassRemoveObserver.disconnect();
@@ -1096,12 +1187,14 @@
     }
     if (isUiActive && document.getElementById(SELECTORS.PANEL_ID)) {
       scheduleCardScan();
+      setupToastDismisser();
       return;
     }
     loadSettings(() => {
       if (!isConnectionsPage()) return;
       injectUI();
       isUiActive = true;
+      setupToastDismisser();
     });
   }
 
@@ -1276,6 +1369,7 @@
     state.removedCount++;
     updateProgressBar();
     updateSelectionUI();
+    dismissConnectionRemovedToasts();
 
     if (state.removedCount >= state.totalToClean || getSelectedCards().length === 0) {
       completeBatchRemoval();
